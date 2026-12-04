@@ -236,7 +236,7 @@ export default function WebDevelopmentPage() {
             <div className="web-dev-testimonial" key={i}>
               <div className="web-dev-rating">
                 {[...Array(t.rating)].map((_, j) => (
-                  <span key={j}>&starf;</span>
+                  <span key={j}>★</span>
                 ))}
               </div>
               <p className="web-dev-quote">{`"${t.quote}"`}</p>
