@@ -42,37 +42,54 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const menuItems: { label: string; href?: string; dropdown?: boolean; items?: { label: string; href: string; desc?: string }[] }[] = [
+  const menuItems: {
+    label: string;
+    href?: string;
+    dropdown?: boolean;
+    eyebrow?: string;
+    title?: string;
+    description?: string;
+    items?: { label: string; href: string; desc?: string }[];
+  }[] = [
     { label: "Home", href: "https://kodystack.com/" },
     {
       label: "Services",
       dropdown: true,
+      eyebrow: "CAPABILITIES",
+      title: "Technology built for what's next.",
+      description: "From first product idea to enterprise-scale transformation, turn ambitious plans into lasting systems.",
       items: [
-        { label: "Web Development", href: "/services/web-development", desc: "We specialize in crafting tailored web solutions, leveraging modern technologies and intuitive designs to deliver seamless, user-centric digital experiences." },
-        { label: "Generative AI", href: "/services/generative-ai", desc: "AI isn't just for tech giants—it's for you. We use it to automate, analyze, and enhance your business." },
-        { label: "SAP", href: "/services/sap", desc: "Transform enterprise operations with tailored SAP solutions, integrating modules across industries to streamline processes, enhance efficiency, and drive growth." },
-        { label: "Mobile Development", href: "/services/mobile-app-development", desc: "An app can make your business stand out. We create ones that engage users, strengthen your brand, and drive results." },
-        { label: "MVP", href: "/services/mvp-development", desc: "Launch a functional prototype quickly to gather real-world feedback, refine your product, and attract investors." },
-        { label: "Staffing", href: "/services/staffing", desc: "Need talent fast? Our IT pros jump in to deliver results without the hiring headache." },
-        { label: "Cloud, DevOps & Custom Integrations", href: "/services/cloud-devops-integrations", desc: "The cloud makes your business agile, cost-effective, and connected. We simplify the switch so you can reap the rewards." },
-        { label: "Salesforce", href: "/services/salesforce", desc: "Unlock the full potential of your CRM with our expert Salesforce consulting, seamless implementation, and comprehensive support services." },
+        { label: "Web Development", href: "/services/web-development", desc: "Digital products shaped around real people and real goals." },
+        { label: "Generative AI", href: "/services/generative-ai", desc: "Practical AI that automates work and unlocks new insight." },
+        { label: "SAP", href: "/services/sap", desc: "Connected platforms for clearer, more efficient operations." },
+        { label: "Mobile Development", href: "/services/mobile-app-development", desc: "Intuitive iOS and Android apps people want to use." },
+        { label: "MVP Development", href: "/services/mvp-development", desc: "Test your idea, learn quickly, and launch with confidence." },
+        { label: "IT Staffing", href: "/services/staffing", desc: "Bring proven specialists into your team when you need them." },
+        { label: "Cloud, DevOps & Integrations", href: "/services/cloud-devops-integrations", desc: "Modern infrastructure, delivery pipelines, and integrations." },
+        { label: "Salesforce", href: "/services/salesforce", desc: "A CRM tailored to the way your teams actually work." },
       ],
     },
     {
-      label: "About Chase",
+      label: "About",
       dropdown: true,
+      eyebrow: "OUR STORY",
+      title: "Meet the people behind the progress.",
+      description: "Good technology starts with good people. Get to know the team, values, and opportunities at KODY Works.",
       items: [
-        { label: "Who We Are", href: "/about/who-we-are", desc: "Get your bearings on our values, culture, and unique approach." },
-         { label: "Life At KODY Works", href: "/about/life-at-kody-works", desc: "Join a team of passionate innovators reimagining the future of work." },
-         { label: "Jobs At KODY Works", href: "/about/jobs-at-kody-works", desc: "Explore opportunities that inspire, challenge, and unlock your potential." },
+        { label: "Who We Are", href: "/about/who-we-are", desc: "The people, principles, and purpose behind our work." },
+        { label: "Life at KODY Works", href: "/about/life-at-kody-works", desc: "A closer look at how we learn, collaborate, and grow." },
+        { label: "Careers", href: "/about/jobs-at-kody-works", desc: "Find a role where your next idea can make a difference." },
       ],
     },
     {
       label: "Insights",
       dropdown: true,
+      eyebrow: "IDEAS & IMPACT",
+      title: "Perspectives worth putting to work.",
+      description: "Explore lessons from the projects we deliver and ideas shaping what comes next.",
       items: [
-        { label: "Case Studies", href: "/insights/case-studies", desc: "Explore real-world examples of our solutions in action." },
-        { label: "Blogs", href: "/insights/blogs", desc: "Indelible insights and perspectives from our thought leaders on the front lines." },
+        { label: "Case Studies", href: "/insights/case-studies", desc: "See how thoughtful technology solves real business challenges." },
+        { label: "Articles & Ideas", href: "/insights/blogs", desc: "Fresh perspectives on technology, teams, and transformation." },
       ],
     },
     { label: "Contact Us", href: "/contact-us" },
@@ -143,7 +160,9 @@ const Header = () => {
           <button
             className="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="primary-navigation"
           >
             {mobileMenuOpen ? "✕" : "☰"}
           </button>
@@ -151,15 +170,16 @@ const Header = () => {
       )}
 
       <nav
+        id="primary-navigation"
         ref={navRef}
+        aria-label="Main navigation"
         className={`header-nav ${isSticky ? "header-nav-fixed" : ""} ${mobileMenuOpen ? "mobile-open" : ""}`}
       >
         <ul className="nav-list">
           {menuItems.map((item) => (
             <li
               key={item.label}
-              className={`nav-item ${item.dropdown ? "has-dropdown" : ""}`}
-              onMouseEnter={() => item.dropdown && setOpenDropdown(item.label)}
+              className={`nav-item ${item.dropdown ? "has-dropdown" : ""} ${openDropdown === item.label ? "open" : ""}`}
               onMouseLeave={() => item.dropdown && setOpenDropdown(null)}
             >
               {item.dropdown ? (
@@ -167,12 +187,24 @@ const Header = () => {
                   <button
                     className="nav-link dropdown-toggle"
                     onClick={() => toggleDropdown(item.label)}
+                    aria-expanded={openDropdown === item.label}
+                    aria-controls={`dropdown-${item.label.toLowerCase()}`}
                   >
                     {item.label}
-                    <span className="dropdown-arrow">▼</span>
+                    <span className="dropdown-arrow" aria-hidden="true">⌄</span>
                   </button>
-                  <ul className={`dropdown-menu ${openDropdown === item.label ? "open" : ""}`}>
-                    {item.items?.map((subItem) => (
+                  <ul
+                    id={`dropdown-${item.label.toLowerCase()}`}
+                    className={`dropdown-menu ${openDropdown === item.label ? "open" : ""}`}
+                  >
+                    <li className="dropdown-intro">
+                      <div>
+                        <span className="dropdown-eyebrow">{item.eyebrow}</span>
+                        <h2>{item.title}</h2>
+                      </div>
+                      <p>{item.description}</p>
+                    </li>
+                    {item.items?.map((subItem, index) => (
                       <li key={subItem.label}>
                         <Link
                           href={subItem.href}
@@ -182,11 +214,27 @@ const Header = () => {
                             setMobileMenuOpen(false);
                           }}
                         >
+                          <span className="dropdown-card-top">
+                            <span className="dropdown-index">{String(index + 1).padStart(2, "0")}</span>
+                            <span className="dropdown-card-arrow" aria-hidden="true">↗</span>
+                          </span>
                           <span className="dropdown-label">{subItem.label}</span>
                           {subItem.desc && <span className="dropdown-desc">{subItem.desc}</span>}
                         </Link>
                       </li>
                     ))}
+                    <li className="dropdown-footer">
+                      <span>Have a challenge in mind?</span>
+                      <Link
+                        href="/contact-us"
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          setMobileMenuOpen(false);
+                        }}
+                      >
+                        Let&apos;s talk <span aria-hidden="true">→</span>
+                      </Link>
+                    </li>
                   </ul>
                 </>
               ) : (

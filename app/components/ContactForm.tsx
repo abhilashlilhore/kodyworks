@@ -88,7 +88,6 @@ const ContactForm = () => {
           name="project"
           value={formData.project}
           onChange={handleChange}
-          defaultValue=""
         >
           <option value="" disabled>
             Project Type
@@ -105,7 +104,6 @@ const ContactForm = () => {
         name="budget"
         value={formData.budget}
         onChange={handleChange}
-        defaultValue=""
         className="full-width-select"
       >
         <option value="" disabled>
