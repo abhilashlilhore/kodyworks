@@ -75,6 +75,16 @@ export default function RootLayout({
           `}
         </Script>
         {children}
+        <Script id="org-schema" type="application/ld+json" strategy="afterInteractive">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "KODY Works",
+            url: "https://kodyworks.com",
+            logo: "https://kodyworks.com/favicon.png",
+            sameAs: [],
+          })}
+        </Script>
       </body>
     </html>
   );

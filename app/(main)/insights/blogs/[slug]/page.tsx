@@ -21,12 +21,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${blog.title} | KODY Works`,
     description: blog.excerpt,
+    keywords: [blog.category, "KODY Works", "software development", "IT consulting"],
+    alternates: {
+      canonical: `https://kodyworks.com/insights/blogs/${blog.slug}`,
+    },
     openGraph: {
       title: blog.title,
       description: blog.excerpt,
       type: "article",
       authors: [blog.author],
       publishedTime: blog.date,
+      url: `https://kodyworks.com/insights/blogs/${blog.slug}`,
+      siteName: "KODY Works",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description: blog.excerpt,
     },
   };
 }
@@ -45,8 +56,23 @@ export default async function BlogDetailPage({
 
   const contentParagraphs = blog.content.split("\n\n");
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: blog.title,
+    description: blog.excerpt,
+    author: { "@type": "Person", name: blog.author },
+    publisher: { "@type": "Organization", name: "KODY Works", url: "https://kodyworks.com" },
+    datePublished: blog.date,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `https://kodyworks.com/insights/blogs/${blog.slug}` },
+  };
+
   return (
     <div className="page-container blog-detail">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link href="/insights/blogs" className="back-link">
         ? Back to Blogs
       </Link>
@@ -90,11 +116,11 @@ export default async function BlogDetailPage({
             }
 
             if (trimmed.startsWith("1. ") || trimmed.startsWith("2. ") || trimmed.startsWith("3. ") || trimmed.startsWith("4. ") || trimmed.startsWith("5. ")) {
-              return null;
+              return <p key={trimmed.substring(0, 30)}>{trimmed}</p>;
             }
 
             if (trimmed.startsWith("|")) {
-              return null;
+              return <p key={trimmed.substring(0, 30)} className="blog-table-row">{trimmed}</p>;
             }
 
             if (trimmed.startsWith("**")) {
